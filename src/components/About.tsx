@@ -1,6 +1,5 @@
 import Image from "next/image";
-import office from "@/assets/services images/orig.jpg";
-import { site } from "@/data/site";
+import portrait from "@/assets/portraits/Jerica_Barber_Law.webp";
 
 const stats = [
   { value: "6+", label: "Years of experience in law" },
@@ -12,13 +11,14 @@ export default function About() {
   return (
     <section id="about" className="py-20 md:py-28">
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 lg:grid-cols-2">
-        <div className="relative mr-4 mb-4">
+        {/* Shown at the photo's own proportions so the original framing is kept, not cropped. */}
+        <div className="relative mx-auto mb-4 w-full max-w-[380px]">
           <span className="absolute inset-0 translate-x-4 translate-y-4 border-2 border-crimson" />
           <Image
-            src={office}
-            alt="Attorney greeting a client at a desk with scales of justice"
-            sizes="(min-width: 1024px) 540px, 100vw"
-            className="relative aspect-[4/3] w-full object-cover"
+            src={portrait}
+            alt="Portrait of attorney Jerica J. Barber in a green suit"
+            sizes="380px"
+            className="relative h-auto w-full"
           />
         </div>
 
@@ -30,11 +30,11 @@ export default function About() {
             businesses understand their options, protect their interests and navigate legal matters with clarity.
           </p>
           <p className="mt-4 text-lg leading-relaxed text-ink/75">
-            {site.attorney} is licensed to practice law in <strong>New York and California</strong> and is admitted to the{" "}
+            Attorney <strong>Jerica (Ja-re-ka) J. Barber, Esq.</strong> is licensed to practice law in <strong>New York and California</strong> and is admitted to the{" "}
             <strong>United States District Court for the Northern District of California</strong>.
           </p>
           <a href="#schedule" className="mt-8 inline-block bg-crimson px-7 py-3.5 font-semibold text-white transition hover:bg-crimson-dark">
-            Request an Appointment
+            Request a Legal Consultation
           </a>
         </div>
       </div>

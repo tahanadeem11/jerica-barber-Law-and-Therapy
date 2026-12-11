@@ -41,7 +41,7 @@ export default function TherapyHero() {
           Personalized counseling for individuals, couples and families across {therapy.area}.
         </p>
         <div className="rise mt-9 flex flex-wrap gap-4 [animation-delay:360ms]">
-          <a href="#t-book" className="rounded-full bg-white px-8 py-4 font-extrabold text-wine shadow-lg transition hover:-translate-y-0.5 hover:bg-blush">Request an Appointment</a>
+          <a href="#t-book" className="rounded-full bg-white px-8 py-4 font-extrabold text-wine shadow-lg transition hover:-translate-y-0.5 hover:bg-blush">Request a Callback</a>
           <a href="#t-services" className="rounded-full border-2 border-white/70 px-8 py-3.5 font-extrabold transition hover:bg-white/15">Find Your Support</a>
         </div>
       </div>

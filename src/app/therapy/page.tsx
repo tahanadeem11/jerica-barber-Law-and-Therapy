@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import aboutMain from "@/assets/therapy images/1642533305254.jpg";
-import aboutSmall from "@/assets/therapy images/orig.png";
+import portrait from "@/assets/portraits/Jerica_Barber_Therapy.webp";
 import whyPhoto from "@/assets/therapy images/untitled-design-33-.png";
 import BookingForm from "@/components/therapy/BookingForm";
 import TherapyFooter from "@/components/therapy/Footer";
@@ -43,10 +42,9 @@ export default function TherapyPage() {
 
         <section id="t-about" className="px-5 py-20 md:py-28">
           <div className="mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-2">
-            <div className="relative pr-6 pb-16 md:pr-14">
-              <Image src={aboutMain} alt="A smiling client talking with a counselor over coffee" sizes="(min-width: 1024px) 500px, 90vw" className="aspect-[4/5] w-full rounded-t-full rounded-b-[2rem] object-cover" />
-              <Image src={aboutSmall} alt="A client in a counseling session" sizes="260px" className="absolute right-0 bottom-0 aspect-[4/3] w-1/2 rounded-3xl border-8 border-linen object-cover shadow-xl" />
-              <p className="absolute top-1/3 left-0 -translate-x-2 rounded-3xl bg-wine px-6 py-4 text-center text-white shadow-xl">
+            <div className="relative lg:self-start">
+              <Image src={portrait} alt="Portrait of Jerica J. Barber, Licensed Mental Health Counselor" sizes="(min-width: 1024px) 540px, 90vw" className="h-auto w-full rounded-t-[12rem] rounded-b-[2rem] bg-white shadow-lg" />
+              <p className="absolute bottom-6 left-0 -translate-x-2 rounded-3xl bg-wine px-6 py-4 text-center text-white shadow-xl">
                 <span className="block font-calm text-4xl font-bold">25+</span>
                 <span className="text-sm">years of experience</span>
               </p>
@@ -56,10 +54,10 @@ export default function TherapyPage() {
               <p className="font-hand text-3xl text-wine">Welcome, we are glad you are here</p>
               <h2 className="mt-1 font-calm text-4xl leading-tight font-semibold md:text-5xl">Support that feels personal, calm and human</h2>
               <p className="mt-6 text-lg leading-relaxed text-cocoa/75">
-                Asking for help takes courage. Jerica Barber Therapy &amp; Wellness Services offers a space to talk openly about what you are facing, without pressure or judgment.
+                I&rsquo;m <strong className="text-cocoa">Jerica (Ja-re-ka) J. Barber</strong>, a New York Licensed Mental Health Counselor. Asking for help takes courage, and my practice offers a space to talk openly about what you are facing, without pressure or judgment.
               </p>
               <p className="mt-4 text-lg leading-relaxed text-cocoa/75">
-                With more than 25 years of experience in therapy and wellness, counseling here is shaped around you, whether you come alone, as a couple or as a family.
+                With more than 25 years of experience in therapy and wellness, I work with children, adolescents, adults and older adults, and offer individual, couples and family counseling shaped around you.
               </p>
               <dl className="mt-8 grid grid-cols-2 gap-4">
                 {[[String(serviceCount), "Counseling services"], ["24/7", "By scheduled appointment"]].map(([value, label]) => (
@@ -69,8 +67,27 @@ export default function TherapyPage() {
                   </div>
                 ))}
               </dl>
-              <a href="#t-book" className="mt-8 inline-block rounded-full bg-wine px-8 py-4 font-extrabold text-white hover:bg-wine-dark">Start the Conversation</a>
+              <a href="#t-book" className="mt-8 inline-block rounded-full bg-wine px-8 py-4 font-extrabold text-white hover:bg-wine-dark">Request a Callback</a>
             </div>
+          </div>
+
+          <div className="mx-auto mt-16 max-w-[660px]">
+            <p className="text-center font-hand text-3xl text-wine">Peace, Hope &amp; Restoration</p>
+            {/* No autoplay permission is granted, so the player stays silent until the visitor presses Play. */}
+            <iframe
+              title="Peace, Hope & Restoration playlist on Apple Music"
+              src="https://embed.music.apple.com/us/playlist/peace-hope-restoration/pl.u-8aAVZ5jHarXBEe"
+              allow="encrypted-media *"
+              sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"
+              loading="lazy"
+              height={450}
+              className="mt-3 block w-full overflow-hidden rounded-2xl bg-transparent"
+            />
+            <p className="mt-4 text-center">
+              <a href="https://music.apple.com/us/playlist/peace-hope-restoration/pl.u-8aAVZ5jHarXBEe" target="_blank" rel="noopener noreferrer" className="border-b-2 border-wine pb-0.5 font-extrabold text-wine">
+                Listen to my gospel music on Apple Music
+              </a>
+            </p>
           </div>
         </section>
 
@@ -110,7 +127,7 @@ export default function TherapyPage() {
                         </li>
                       ))}
                     </ul>
-                    <a href="#t-book" className="mt-6 inline-block border-b-2 border-wine pb-0.5 font-extrabold text-wine">Talk to us about this &rarr;</a>
+                    <a href="#t-book" className="mt-6 inline-block border-b-2 border-wine pb-0.5 font-extrabold text-wine">Request a Callback &rarr;</a>
                   </div>
                 </article>
               );
@@ -153,7 +170,7 @@ export default function TherapyPage() {
           <div className="mx-auto grid max-w-6xl gap-8 rounded-[2.5rem] bg-gradient-to-br from-wine to-wine-dark p-6 text-white md:p-12 lg:grid-cols-2">
             <div className="self-center">
               <p className="font-hand text-3xl text-peach">Whenever you are ready</p>
-              <h2 className="mt-1 font-calm text-4xl font-semibold md:text-5xl">Take the first step</h2>
+              <h2 className="mt-1 font-calm text-4xl font-semibold md:text-5xl">Request a Callback</h2>
               <p className="mt-4 text-lg text-white/85">{therapy.hours}.</p>
               <address className="mt-8 space-y-4 text-lg not-italic">
                 <p><a href={therapy.phoneHref} className="font-extrabold hover:underline">{therapy.phone}</a></p>

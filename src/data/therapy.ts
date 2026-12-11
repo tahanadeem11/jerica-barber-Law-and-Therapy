@@ -109,8 +109,8 @@ export const serviceGroups = [
 export const serviceCount = serviceGroups.reduce((total, group) => total + group.services.length, 0);
 
 export const therapyFaqs = [
-  { q: "Who do you work with?", a: "Counseling is offered for individuals, couples and families, serving all of New York State." },
-  { q: "How do I schedule an appointment?", a: "Appointments must be scheduled in advance. Call (716) 406-4246, email Therapy@jericabarber.org or use the request form on this page." },
+  { q: "Who do you work with?", a: "Jerica works with children, adolescents, adults and older adults, and offers individual, couples and family counseling, serving all of New York State." },
+  { q: "How do I schedule an appointment?", a: "Appointments must be scheduled in advance. Call (716) 406-4246, email Therapy@jericabarber.org or use the Request a Callback form on this page." },
   { q: "What if I am not sure which service I need?", a: "That is completely fine. Reach out and we can talk about what you are looking for and where to begin." },
   { q: "Is faith part of counseling?", a: "Only if you want it to be. Spiritual counseling is optional and guided by your beliefs and preferences." },
   { q: "Is this a crisis or emergency service?", a: "No. If you are in crisis or thinking about harming yourself, call or text 988 (Suicide & Crisis Lifeline). In an emergency, call 911." },

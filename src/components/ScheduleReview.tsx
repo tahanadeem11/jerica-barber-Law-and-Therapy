@@ -10,14 +10,14 @@ const term = "text-sm tracking-widest text-white/65 uppercase";
 function sendRequest(event: FormEvent<HTMLFormElement>) {
   event.preventDefault();
   const data = new FormData(event.currentTarget);
-  const subject = `Appointment request: ${data.get("service")}`;
+  const subject = `Legal consultation request: ${data.get("service")}`;
   const body = [
     `Name: ${data.get("name")}`,
     `Phone: ${data.get("phone")}`,
     `State: ${data.get("state")}`,
     `Practice area: ${data.get("service")}`,
     "",
-    String(data.get("message")),
+    String(data.get("message") || "(No details provided)"),
   ].join("\n");
   window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
@@ -28,7 +28,7 @@ export default function ScheduleReview() {
       <div className="mx-auto grid max-w-6xl shadow-lg lg:grid-cols-5">
         <div className="bg-crimson p-8 text-white md:p-12 lg:col-span-2">
           <p className="font-script text-4xl text-white/80">Get Started</p>
-          <h2 className="mt-1 font-serif text-3xl md:text-4xl">Schedule Your Review</h2>
+          <h2 className="mt-1 font-serif text-3xl md:text-4xl">Request a Legal Consultation</h2>
           <p className="mt-5 text-lg leading-relaxed text-white/85">
             Tell us briefly what you need help with. Appointments must be scheduled in advance.
           </p>
@@ -78,16 +78,19 @@ export default function ScheduleReview() {
             </select>
           </label>
           <label className="font-semibold sm:col-span-2">
-            How can we help?
-            <textarea name="message" rows={4} required className={field} />
+            How can we help? <span className="font-normal text-ink/55">(optional)</span>
+            <span id="message-note" className="mt-1 block text-sm font-normal text-ink/60">
+              A brief description is enough. Please do not include confidential details.
+            </span>
+            <textarea name="message" rows={4} aria-describedby="message-note" className={field} />
           </label>
           <div className="sm:col-span-2">
             <button type="submit" className="w-full cursor-pointer bg-crimson py-4 font-semibold text-white transition hover:bg-crimson-dark">
-              Send Request by Email
+              Open Email App to Send Request
             </button>
             <p className="mt-3 text-sm text-ink/60">
-              This opens your email app with your details filled in. Please do not include confidential information. Contacting
-              the office does not create an attorney-client relationship.
+              This opens your email app with your details filled in, so you can review and send it. Contacting the office does not
+              create an attorney-client relationship.
             </p>
           </div>
         </form>

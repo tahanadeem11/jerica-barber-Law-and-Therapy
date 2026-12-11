@@ -57,7 +57,7 @@ export default function HeroSlideshow() {
         </p>
         <div className="mt-9 flex flex-wrap gap-4">
           <a href="#schedule" className="bg-crimson px-7 py-3.5 font-semibold transition hover:bg-crimson-dark">
-            Schedule Your Review
+            Request a Legal Consultation
           </a>
           <a href="#services" className="border border-white/60 px-7 py-3.5 font-semibold transition hover:bg-white hover:text-ink">
             View Practice Areas

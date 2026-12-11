@@ -10,7 +10,7 @@ function sendRequest(event: FormEvent<HTMLFormElement>) {
   event.preventDefault();
   const data = new FormData(event.currentTarget);
   const body = [`Name: ${data.get("name")}`, `Phone: ${data.get("phone")}`, `Best time to reach me: ${data.get("time")}`].join("\n");
-  window.location.href = `mailto:${therapy.email}?subject=${encodeURIComponent("Appointment request")}&body=${encodeURIComponent(body)}`;
+  window.location.href = `mailto:${therapy.email}?subject=${encodeURIComponent("Callback request")}&body=${encodeURIComponent(body)}`;
 }
 
 export default function BookingForm() {
@@ -32,8 +32,11 @@ export default function BookingForm() {
           <option>Evening</option>
         </select>
       </label>
-      <button type="submit" className="cursor-pointer rounded-full bg-wine py-4 font-extrabold text-white hover:bg-wine-dark">Request an Appointment</button>
-      <p className="text-sm text-ink/60">This opens your email app. Please do not send personal health details by email.</p>
+      <button type="submit" className="cursor-pointer rounded-full bg-wine py-4 font-extrabold text-white hover:bg-wine-dark">Request a Callback by Email</button>
+      <p className="text-sm text-ink/60">
+        This opens your email app with your details filled in. Press Send there to submit your request, and we will call you back.
+        Please do not send personal health details by email.
+      </p>
     </form>
   );
 }
